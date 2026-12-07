@@ -16,7 +16,34 @@
     <style>
       body { font-family: 'Poppins', sans-serif; background: #0f0a1e; color: #e8e0f0; }
       .playfair { font-family: 'Playfair Display', serif; }
+.user-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 14px;
+  padding: 4px 6px 4px 12px;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #e9d5ff;
+}
 
+.user-bar button {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.user-bar button:hover {
+  opacity: 0.88;
+}
       /* GRADIENT COLORS from NiNoDi logo */
       :root {
         --pink: #ff6ec7;
