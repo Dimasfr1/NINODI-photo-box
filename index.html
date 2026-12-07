@@ -144,6 +144,21 @@
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" style="color:#a855f7;">
       <i class="bi bi-list fs-3" style="color:#a855f7;"></i>
     </button>
+    <div class="user-bar">
+  <span id="active-user-name"></span>
+  <button onclick="logoutUser()">Keluar</button>
+</div>
+
+<script>
+  if (currentSession) {
+    document.getElementById('active-user-name').textContent = `Halo, ${currentSession.name}`;
+  }
+
+  function logoutUser() {
+    localStorage.removeItem('ninodi_session');
+    window.location.href = 'login.html';
+  }
+</script>
     <div class="collapse navbar-collapse" id="navMain">
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
         <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
