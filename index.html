@@ -16,7 +16,60 @@
     <style>
       body { font-family: 'Poppins', sans-serif; background: #0f0a1e; color: #e8e0f0; }
       .playfair { font-family: 'Playfair Display', serif; }
-.user-bar {
+      /* GRADIENT COLORS from NiNoDi logo */
+      :root {
+        --pink: #ff6ec7;
+        --purple: #a855f7;
+        --blue: #3b82f6;
+        --dark-bg: #0f0a1e;
+        --card-bg: #1a1030;
+        --border: rgba(168,85,247,0.25);
+      }
+
+      .text-grad {
+        background: linear-gradient(135deg, #ff6ec7, #a855f7, #3b82f6);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      }
+      .bg-grad { background: linear-gradient(135deg, #ff6ec7, #a855f7, #3b82f6); }
+      .border-grad { border: 1px solid rgba(168,85,247,0.3); }
+
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <img src="assets/logo.jpg" alt="NiNoDi Photobooth" width="40" height="40" class="rounded-circle object-fit-cover">
+      <span>NiNoDi Photobooth</span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2 order-lg-3">
+      <div class="user-bar">
+        <!-- Isi tombol login / profil user di sini -->
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse order-lg-2" id="navMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#paket">Paket</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. Hero: batasi ukuran logo agar tidak meluber/mendorong elemen lain -->
+<section class="hero py-5 text-center">
+  <div class="container">
+    <img src="assets/logo.jpg" alt="NiNoDi Logo" class="hero-logo mb-3" style="width: 140px; height: 140px; object-fit: cover; border-radius: 50%;">
+    <h1 class="fw-bold">NiNoDi Photobooth</h1>
+    <p class="lead">Abadikan momen terbaikmu dengan hasil cetak instan berkualitas.</p>
+  </div>
+</section>
+<script>
+      .user-bar {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -44,42 +97,8 @@
 .user-bar button:hover {
   opacity: 0.88;
 }
-      /* GRADIENT COLORS from NiNoDi logo */
-      :root {
-        --pink: #ff6ec7;
-        --purple: #a855f7;
-        --blue: #3b82f6;
-        --dark-bg: #0f0a1e;
-        --card-bg: #1a1030;
-        --border: rgba(168,85,247,0.25);
-      }
-
-      .text-grad {
-        background: linear-gradient(135deg, #ff6ec7, #a855f7, #3b82f6);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      }
-      .bg-grad { background: linear-gradient(135deg, #ff6ec7, #a855f7, #3b82f6); }
-      .border-grad { border: 1px solid rgba(168,85,247,0.3); }
-
-      /* NAVBAR */
-      .navbar-custom {
-        background: rgba(15,10,30,0.97) !important;
-        border-bottom: 2px solid;
-        border-image: linear-gradient(90deg,#ff6ec7,#a855f7,#3b82f6) 1;
-        backdrop-filter: blur(12px);
-      }
-      .navbar-custom .nav-link { color: rgba(232,224,240,0.75) !important; font-size:.85rem; transition: color .3s; }
-      .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active { color: #a855f7 !important; }
-      .btn-grad {
-        background: linear-gradient(135deg, #ff6ec7, #a855f7, #3b82f6);
-        color: white; border: none; font-weight: 600;
-        transition: opacity .3s;
-      }
-      .btn-grad:hover { opacity: .85; color: white; }
-      .btn-outline-grad {
-        border: 1px solid #a855f7; color: #a855f7; background: transparent;
-      }
-      .btn-outline-grad:hover { background: rgba(168,85,247,0.15); color: #a855f7; }
+</script>
+</body>
 
       /* CARDS */
       .card-dark {
