@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - NINODI Photo Box</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #f9fafb;
+      padding: 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: #f43f5e;
+    }
+    .brand p {
+      font-size: 0.875rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+    .tabs {
+      display: flex;
+      background: #111827;
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #f43f5e;
+      color: #fff;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: #d1d5db;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #f43f5e;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #f43f5e;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: #e11d48;
+    }
+    .btn-guest {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+      background: transparent;
+      color: #d1d5db;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-guest:hover {
+      background: #374151;
+    }
+    .error-msg {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand">
+      <h1>NINODI PHOTO BOX</h1>
+      <p>Masuk untuk memulai sesi foto Anda</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-login" onclick="switchMode('login')">Masuk</button>
+      <button type="button" class="tab-btn" id="tab-register" onclick="switchMode('register')">Daftar</button>
+    </div>
+
+    <div id="error-box" class="error-msg"></div>
+
+    <form id="auth-form">
+      <div class="form-group" id="name-group" style="display: none;">
+        <label for="fullname">Nama / Label Frame Foto</label>
+        <input type="text" id="fullname" placeholder="Contoh: Dimas" />
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username atau Email</label>
+        <input type="text" id="username" required placeholder="Masukkan username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="••••••••" />
+      </div>
+
+      <button type="submit" class="btn-primary" id="submit-btn">Masuk ke Photo Box</button>
+    </form>
+
+    <button type="button" class="btn-guest" onclick="loginAsGuest()">
+      Lanjut sebagai Tamu (Quick Session)
+    </button>
+  </div>
+
+  <script>
+    let mode = 'login';
+
+    // Jika sudah login, langsung arahkan ke halaman utama photo box
+    if (localStorage.getItem('ninodi_session')) {
+      window.location.href = 'index.html';
+    }
+
+    function switchMode(selectedMode) {
+      mode = selectedMode;
+      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+      document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+      document.getElementById('name-group').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('submit-btn').textContent =
+        mode === 'login' ? 'Masuk ke Photo Box' : 'Daftar & Mulai Foto';
+      hideError();
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('error-box');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('error-box').style.display = 'none';
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideError();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const fullname = document.getElementById('fullname').value.trim();
+
+      // Ambil daftar user tersimpan (ganti bagian ini dengan fetch API jika memakai backend)
+      const users = JSON.parse(localStorage.getItem('ninodi_users') || '[]');
+
+      if (mode === 'register') {
+        if (users.some((u) => u.username === username)) {
+          return showError('Username sudah terdaftar. Silakan gunakan yang lain.');
+        }
+        const newUser = {
+          name: fullname || username,
+          username,
+          password,
+        };
+        users.push(newUser);
+        localStorage.setItem('ninodi_users', JSON.stringify(users));
+        startSession(newUser);
+      } else {
+        // Akun default admin atau akun yang sudah didaftarkan
+        const validUser = users.find((u) => u.username === username && u.password === password);
+        if (validUser) {
+          startSession(validUser);
+        } else if (username === 'admin' && password === '123456') {
+          startSession({ name: 'Admin NINODI', username: 'admin' });
+        } else {
+          showError('Username atau password salah.');
+        }
+      }
+    });
+
+    function loginAsGuest() {
+      startSession({
+        name: 'Guest #' + Math.floor(1000 + Math.random() * 9000),
+        username: 'guest',
+        isGuest: true,
+      });
+    }
+
+    function startSession(userData) {
+      localStorage.setItem(
+        'ninodi_session',
+        JSON.stringify({
+          name: userData.name,
+          username: userData.username,
+          loginAt: new Date().toISOString(),
+        })
+      );
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
